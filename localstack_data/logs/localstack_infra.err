@@ -1,0 +1,7 @@
+SERVICES variable is ignored if EAGER_SERVICE_LOADING=0.
+2025-10-29T11:54:56.675  WARN --- [  MainThread] localstack.deprecations    : DEFAULT_REGION is deprecated (since 0.12.7) and will be removed in upcoming releases of LocalStack! LocalStack now has full multi-region support. Please remove this environment variable.
+2025-10-29T11:54:57.049  WARN --- [-functhread3] hypercorn.error            : ASGI Framework Lifespan error, continuing without Lifespan support
+2025-10-29T11:54:57.049  WARN --- [-functhread3] hypercorn.error            : ASGI Framework Lifespan error, continuing without Lifespan support
+2025-10-29T11:54:57.056  INFO --- [-functhread3] hypercorn.error            : Running on https://0.0.0.0:4566 (CTRL + C to quit)
+2025-10-29T11:54:57.056  INFO --- [-functhread3] hypercorn.error            : Running on https://0.0.0.0:4566 (CTRL + C to quit)
+2025-10-29T11:54:57.318  INFO --- [  MainThread] localstack.utils.bootstrap : Execution of "start_runtime_components" took 501.49ms

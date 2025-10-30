@@ -1,0 +1,89 @@
+version: "1.0"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gallery_api
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL:${DATABASE_URL}
+      - AWS_ENDPOINT_URL:${AWS_ENDPOINT_URL}
+      - AWS_ACCESS_KEY_ID:${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY:${AWS_SECRET_ACCESS_KEY}
+      - S3_BUCKET:${S3_BUCKET}
+      - SES_EMAIL_SENDER:${SES_EMAIL_SENDER}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - localstack
+    networks:
+      - gallery-net
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    container_name: gallery_db
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_USER:${POSTGRES_USER}
+      - POSTGRES_PASSWORD:${POSTGRES_PASSWORD}
+      - POSTGRES_DB:${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - gallery-net
+    restart: unless-stopped
+
+  localstack:
+    container_name: localstack
+    image: localstack/localstack:latest
+    env_file:
+      - .env
+    environment:
+      - SERVICES=s3,lambda,sts,iam,events,ses,logs
+      - DEFAULT_REGION=eu-central-1
+      - DATA_DIR=/var/lib/localstack
+      - LAMBDA_RUNTIME_EXECUTOR=docker-reuse
+      - LAMBDA_ALLOW_UNSAFE_INVOKE=true # Skip destination validation
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+
+    ports:
+      - "4566:4566"
+    volumes:
+      - ./localstack_data:/var/lib/localstack
+      - ./lambda:/lambda
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - gallery-net
+    restart: unless-stopped
+
+  adminer:
+    image: adminer
+    container_name: pg_adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    networks:
+      - gallery-net
+
+volumes:
+  pgdata:
+
+networks:
+  gallery-net:
+    driver: bridge

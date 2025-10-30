@@ -1,0 +1,30 @@
+# --- FastAPI + serwer ---
+fastapi==0.115.2
+uvicorn[standard]==0.30.1
+
+# --- Baza danych i ORM ---
+SQLAlchemy==2.0.34
+asyncpg==0.29.0
+alembic==1.13.2
+
+# --- Walidacja i konfiguracja ---
+pydantic==2.8.2
+pydantic-settings==2.4.0
+
+# --- AWS SDK (S3, Lambda, SES) ---
+boto3
+aioboto3
+aiobotocore
+
+# --- LocalStack CLI (do testów lokalnych) ---
+awscli-local==0.21
+localstack-client==2.5
+
+# --- Narzędzia pomocnicze ---
+python-multipart==0.0.9   # obsługa uploadu plików w FastAPI (Form/File)
+aiofiles==24.1.0          # asynchroniczne zapisy plików
+jinja2==3.1.4             # szablony HTML (jeśli potrzebne do e-maili)
+httpx==0.27.0             # async zapytania HTTP, np. do testów
+
+# --- Logowanie, utils ---
+loguru==0.7.2
